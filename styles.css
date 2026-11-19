@@ -1699,3 +1699,74 @@ body.panic-fold .page { animation: sch-fold 1.7s ease-in-out both; transform-ori
     font-size: clamp(10px, 3vw, 15px);
   }
 }
+
+/* ========================================================================
+   MOBILE TILE MOSAIC (phones only, <=760px)
+   Desktop 3-column page is untouched. On phones the side rails become
+   compact two-column "tile" boards below the main content:
+     directive -> main -> member board -> channel board
+   Pure CSS: the left <td> dissolves (display: contents) so its directive can
+   sit above main; .rail-extras and .col-right become 2-column grids.
+   ======================================================================== */
+@media (max-width: 760px) {
+  table.layout > tbody > tr { display: flex; flex-direction: column; }
+  table.layout > tbody > tr > td.col-left { display: contents !important; }
+  .col-left > .sticky-remix { order: 0; width: min(340px, calc(100% - 32px)); margin: 14px auto 4px; }
+  .col-main { order: 1; padding: 14px 10px 8px !important; }
+
+  .col-left .rail-extras,
+  .col-right {
+    display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px;
+    align-items: start; margin: 0; padding: 34px 14px 20px !important; position: relative;
+    border-top: 3px solid var(--ink);
+  }
+  .col-left .rail-extras { order: 2; background: var(--peri-l); }
+  .col-right { order: 3; background: #E6D2FF; }
+
+  .col-left .rail-extras::before,
+  .col-right::before {
+    position: absolute; left: 14px; top: 12px;
+    font: 900 11px/1 var(--f-mono); letter-spacing: .6px; color: var(--ink);
+  }
+  .col-left .rail-extras::before { content: '\2605 MEMBER CORNER'; }
+  .col-right::before { content: '\2605 CHANNEL SURF'; }
+
+  .col-left .rail-extras > *,
+  .col-right > * { margin: 0 !important; width: auto; min-width: 0; grid-column: auto; }
+
+  /* wide tiles */
+  .col-left .rail-extras > .newsletter,
+  .col-left .rail-extras > .rail-box:last-child,
+  .col-right > .news,
+  .col-right > .social-hub { grid-column: 1 / -1; }
+  .col-left .rail-extras > .newsletter { max-width: 340px; width: 100%; justify-self: center; }
+
+  /* pair the two small tiles, then the wide ones */
+  .col-left .rail-extras > .citizen { order: 1; }
+  .col-left .rail-extras > .rail-box:nth-of-type(2) { order: 2; }
+  .col-left .rail-extras > .newsletter { order: 3; }
+  .col-left .rail-extras > .rail-box:last-child { order: 4; }
+  .col-right > .crt { order: 1; }
+  .col-right > .ad { order: 2; }
+  .col-right > .news { order: 3; }
+  .col-right > .social-hub { order: 4; }
+
+  /* compact member status tile */
+  .col-left .rail-extras .citizen .member-trigger { font-size: 10px; padding: 6px 4px; }
+
+  /* CRT + ad sit side by side, scaled down to fit */
+  .col-right > .crt { padding-top: 4px; }
+  .col-right > .crt .tube { width: 124px; height: 92px; padding: 8px; }
+  .col-right > .crt .plant { left: -8px; width: 40px; }
+  .col-right > .ad { padding: 10px 6px 10px; }
+  .col-right > .ad strong { font-size: 20px; }
+  .col-right > .ad img { width: 56px; }
+
+  /* social links: one row of four chips */
+  .col-right .social-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .col-right .social-link { padding: 6px 2px 5px; font-size: 9px; }
+  .col-right .social-link img { width: 28px; height: 28px; }
+}
+@media (max-width: 340px) {
+  .col-right .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -4,7 +4,7 @@ window.SCHWWAAA_CONFIG = {
     live: false, // true = LIVE! / WATCH NOW; false = UP NEXT! / events
     liveText: 'WE ARE LIVE! ✦ THE SCHWWAAA SIGNAL IS ON THE AIR ✦ WATCH NOW!',
     destinationUrl: 'https://live.schwwaaa.net', // click anywhere on the banner (live OR upcoming)
-    upcomingText: 'NEW EVENTS ARE COMING! ✦ STAY TUNED FOR THE NEXT SCHWWAAA TRANSMISSION!',
+    upcomingText: 'Videosync Fundraiser LIVE December 4th',
   },
   corporateDreams: {
     // Six locally hosted, looping channel GIFs. A different one appears on every reload.
