@@ -32,7 +32,7 @@ window.SCHWWAAA_CONFIG = {
     },
     // Cloudflare Turnstile "are you human" box. Paste the SITE key (public). Empty = no box.
     // Never put the SECRET key in this file.
-    turnstileSiteKey: '',
+    turnstileSiteKey: '0x4AAAAAAGWgyQgAz0uYMgQJ',
     // Where the box is checked on the server before the message is saved (workers/contact-form.js).
     // Used only when a site key is set above. Needs Cloudflare hosting and the TURNSTILE_SECRET secret.
     verifyEndpoint: '/api/contact',
