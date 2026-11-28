@@ -23,6 +23,15 @@ window.SCHWWAAA_CONFIG = {
     // YouTube may restrict embedding; the OPEN VIDEO link provides a fallback.
     videoUrl: 'https://www.youtube.com/watch?v=e7QLoMve8BE',
   },
+  contact: {
+    // Contact page (/contact/). Connect ONE of these; neither is set yet.
+    // formAction: an https form endpoint (Formspree, Web3Forms, Formsubmit ...). Messages are sent
+    //   in the background and the visitor sees a thank-you.
+    // email: fallback address. With no formAction, Send opens the visitor's email app, and the
+    //   address is also shown on the page.
+    formAction: '',
+    email: '',
+  },
   newsletter: {
     action: '', // real HTTPS provider form URL; signup is disabled until set
     method: 'POST',

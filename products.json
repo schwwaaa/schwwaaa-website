@@ -1,0 +1,438 @@
+{
+  "_readme": "THE ONE PLACE products live. Home cards, the Products page and the Shop are all built from this file. See PRODUCTS.md.",
+  "announcement": "",
+  "products": [
+    {
+      "id": "videobeaux",
+      "name": "Videobeaux",
+      "icon": "assets/icons/videobeaux.png",
+      "url": "https://videobeaux.online",
+      "status": "live",
+      "statusLabel": "streaming",
+      "tagline": "Broadcast the unreal.",
+      "description": "Videobeaux is a locally running video-processing toolkit for artists. Build multi-effect pipelines in its node-based editor or automate them from the command line; its collection spans glitch, compositing, temporal effects, captioning, and editing.",
+      "points": [
+        "Node-based editing and a scriptable CLI",
+        "Effects, compositing, and batch processing",
+        "Local-first creative video workflows"
+      ],
+      "tags": [
+        "video",
+        "toolkit",
+        "artists"
+      ],
+      "badge": "BETA",
+      "home": true,
+      "shop": {
+        "price": 29,
+        "type": "digital",
+        "blurb": "Your friendly multilateral video toolkit. Instant license key, lifetime updates.",
+        "badge": "NEW",
+        "buyUrl": ""
+      }
+    },
+    {
+      "id": "adslicer",
+      "name": "AdSlicer",
+      "icon": "assets/icons/adslicer.png",
+      "url": "https://adslicer.schwwaaa.net/",
+      "status": "live",
+      "statusLabel": "on air",
+      "description": "AdSlicer helps archivists clean up VHS captures and recorded television by detecting potential commercial breaks and splitting the recording into program and advertisement segments. It is designed to reduce repetitive manual editing while retaining useful archival information.",
+      "points": [
+        "Commercial-break detection and splitting",
+        "Separate program and advertisement outputs",
+        "Metadata for archival and review"
+      ],
+      "tags": [
+        "video",
+        "archiving",
+        "editing"
+      ],
+      "home": true
+    },
+    {
+      "id": "drop-zone-ops",
+      "name": "drop-zone-ops",
+      "icon": "assets/icons/dropzoneops.png",
+      "url": "https://dropzoneops.schwwaaa.net",
+      "status": "live",
+      "statusLabel": "on air",
+      "description": "Drop Zone Ops is a browser-based M3U playlist builder for independent broadcasters. Drop in local files, folders, or media URLs; arrange the order, label commercials and bumpers, and export a playlist for VLC or OBS.",
+      "points": [
+        "Drag-and-drop playlist assembly",
+        "Local paths and remote media URLs",
+        "M3U export with broadcast-oriented tags"
+      ],
+      "tags": [
+        "broadcast",
+        "playlists",
+        "browser"
+      ],
+      "home": true
+    },
+    {
+      "id": "huff",
+      "name": "huff",
+      "icon": "assets/icons/huff.png",
+      "url": "https://huff.schwwaaa.net",
+      "status": "live",
+      "statusLabel": "on air",
+      "description": "huff is a real-time video-glitch and datamoshing application for live visual performance. Feed it a camera or video file, manipulate feedback, warps, scanlines, and other distortions, and route the results to a separate output window.",
+      "points": [
+        "Real-time video and camera processing",
+        "Datamosh, feedback, trails, and warps",
+        "Live performance and output workflows"
+      ],
+      "tags": [
+        "video",
+        "glitch",
+        "realtime"
+      ],
+      "badge": "NEW",
+      "home": true
+    },
+    {
+      "id": "raspi-composite-player",
+      "name": "Raspi Composite Player",
+      "icon": "assets/icons/rpi.png",
+      "url": "https://schwwaaa.github.io/raspi-composite-player/",
+      "status": "live",
+      "statusLabel": "on air",
+      "description": "A straightforward media player built for the Raspberry Pi 3 Model B+ and its analog composite video output. The project explores playing digital media through older display hardware, particularly CRT-style video setups.",
+      "points": [
+        "Raspberry Pi media playback",
+        "Analog composite video output",
+        "Retro-display experimentation"
+      ],
+      "tags": [
+        "raspberry pi",
+        "composite",
+        "video"
+      ],
+      "home": true
+    },
+    {
+      "id": "mastacraf",
+      "name": "mastacraf",
+      "icon": "assets/icons/mastacraf.png",
+      "url": "https://mastacraf.schwwaaa.net",
+      "status": "live",
+      "statusLabel": "on air",
+      "description": "mastacraf is a Rust command-line audio-mastering workflow powered by FFmpeg. Analyze a track, apply preset-driven loudness and peak targets, and generate reports with before-and-after audio measurements and visuals.",
+      "points": [
+        "Audio analysis and mastering presets",
+        "Loudness and true-peak control",
+        "JSON reports, waveforms, and spectrograms"
+      ],
+      "tags": [
+        "audio",
+        "mastering",
+        "rust"
+      ],
+      "home": true
+    },
+    {
+      "id": "vs10",
+      "name": "VideoSampler10_VS10",
+      "icon": "assets/icons/vs10.png",
+      "url": "https://vs10.schwwaaa.net",
+      "status": "live",
+      "statusLabel": "on air",
+      "description": "VideoSampler10 (VS10) is a compact browser-based video sampler. Load local video, slice moments into a set of playable pads, and perform with clips through a simple hands-on interface.",
+      "points": [
+        "Local-video sampling",
+        "Playable clip pads",
+        "Lightweight browser workflow"
+      ],
+      "tags": [
+        "video",
+        "sampler",
+        "browser"
+      ],
+      "badge": "NEW",
+      "home": true,
+      "shop": {
+        "price": 15,
+        "type": "digital",
+        "blurb": "The tiny browser video sampler, with extra pads and project saving.",
+        "buyUrl": ""
+      }
+    },
+    {
+      "id": "webglo",
+      "name": "Webglo",
+      "icon": "assets/icons/webglo.png",
+      "url": "https://webglo.online",
+      "status": "live",
+      "statusLabel": "glowing",
+      "description": "Webglo (WebGL Ordinals) explores video art that can live outside a conventional platform. Small HTML, JavaScript, and WebGL works are published using Bitcoin Ordinals so the artwork can be shared and rendered in a browser as a decentralized digital object.",
+      "points": [
+        "Browser-rendered video and generative art",
+        "Single-file web artwork experiments",
+        "Bitcoin Ordinals publishing"
+      ],
+      "tags": [
+        "web",
+        "bitcoin",
+        "video art"
+      ],
+      "home": true
+    },
+    {
+      "id": "turrrbo",
+      "name": "TURRRBO",
+      "icon": "assets/icons/turrrbo.png",
+      "url": "https://turrrbo.schwwaaa.net",
+      "status": "live",
+      "statusLabel": "on air",
+      "description": "TURRRBO is a desktop image-generation experiment built around pretrained StyleGAN2 models. It explores navigating a model’s latent space to produce and discover unusual synthesized imagery.",
+      "points": [
+        "Pretrained StyleGAN2 image models",
+        "Latent-space exploration",
+        "Desktop-oriented creative experimentation"
+      ],
+      "tags": [
+        "generative",
+        "images",
+        "ai"
+      ]
+    },
+    {
+      "id": "junkpile",
+      "name": "junkpile",
+      "icon": "assets/icons/junkpile.png",
+      "url": "https://junkpile.schwwaaa.net",
+      "status": "live",
+      "statusLabel": "on air",
+      "description": "junkpile is a growing assortment of code templates for live visual art. It collects reusable starting points and experiments for artists who would rather adapt a working sketch than build every visual system from scratch.",
+      "points": [
+        "Reusable creative-code templates",
+        "Live visual art experiments",
+        "Starting points for new work"
+      ],
+      "tags": [
+        "visual art",
+        "code",
+        "templates"
+      ],
+      "home": true
+    },
+    {
+      "id": "illogica-factory",
+      "name": "Illogica Factory",
+      "icon": "assets/icons/illogicafactory.png",
+      "url": "https://illogicafactory.schwwaaa.net",
+      "status": "live",
+      "statusLabel": "smokin'",
+      "description": "Illogica Factory is an experiment in automated AI cannibalism: an intentionally strange environment for testing creative automation and what happens when generative systems feed back into themselves. Part playground, part research workshop.",
+      "points": [
+        "Generative feedback experiments",
+        "Creative automation workflows",
+        "Exploratory interface and system design"
+      ],
+      "tags": [
+        "ai",
+        "automation",
+        "lab"
+      ]
+    },
+    {
+      "id": "obs-relay",
+      "name": "obs-relay",
+      "icon": "assets/icons/obsrelay.png",
+      "url": "https://obsrelay.schwwaaa.net/",
+      "status": "live",
+      "statusLabel": "on air",
+      "description": "obs-relay is a remote-control and automation project for OBS Studio. It explores the OBS control API and helps run media playlists, including event-driven progression from one video to the next during a broadcast.",
+      "points": [
+        "OBS control and API exploration",
+        "M3U-based media playlists",
+        "Event-driven playlist advancement"
+      ],
+      "tags": [
+        "obs",
+        "broadcast",
+        "automation"
+      ]
+    },
+    {
+      "id": "viewfinder",
+      "name": "Viewfinder",
+      "icon": "assets/icons/project-viewfinder.svg",
+      "url": "construction/?p=Viewfinder",
+      "status": "soon",
+      "statusLabel": "observing",
+      "description": "Viewfinder is a proposed unified API for EVM blockchain explorers. Its goal is to reduce the need to implement a different integration for every explorer by putting common queries behind a consistent interface.",
+      "points": [
+        "EVM explorer integration",
+        "Consistent API access",
+        "Currently under construction"
+      ],
+      "tags": [
+        "api",
+        "evm",
+        "observability"
+      ]
+    },
+    {
+      "id": "api-gateway",
+      "name": "Api-gateway",
+      "icon": "assets/icons/project-api-gateway.svg",
+      "url": "construction/?p=Api-gateway",
+      "status": "soon",
+      "statusLabel": "ratelimiting",
+      "description": "Api-gateway is a planned reusable starting point for web-service infrastructure. The concept packages routing, throttling, and other common backend concerns into a template so projects can begin with a clearer foundation.",
+      "points": [
+        "Reusable backend scaffolding",
+        "Request routing and rate limits",
+        "Currently under construction"
+      ],
+      "tags": [
+        "backend",
+        "routing",
+        "template"
+      ]
+    },
+    {
+      "id": "scoping-voices",
+      "name": "Scoping-voices",
+      "icon": "assets/icons/project-scoping-voices.svg",
+      "url": "construction/?p=Scoping-voices",
+      "status": "soon",
+      "statusLabel": "listening",
+      "description": "Scoping-voices is a proposed way to capture and organize stakeholder feedback. It explores moving from scattered calls, surveys, and spoken input toward a more structured record of what people are actually asking for.",
+      "points": [
+        "Stakeholder voice and feedback capture",
+        "Structured project scoping",
+        "Currently under construction"
+      ],
+      "tags": [
+        "voice",
+        "feedback",
+        "research"
+      ]
+    },
+    {
+      "id": "kowabungataug",
+      "name": "Kowabungataug",
+      "icon": "assets/icons/project-kowabungataug.svg",
+      "url": "construction/?p=Kowabungataug",
+      "status": "soon",
+      "statusLabel": "unleashing",
+      "description": "Kowabungataug is the working title for an upcoming experiment concerned with scam calls. The project is still being scoped, with audio, interaction, and research questions guiding its direction.",
+      "points": [
+        "Scam-call research",
+        "Audio and interaction study",
+        "Details pending public release"
+      ],
+      "tags": [
+        "research",
+        "calls",
+        "pending"
+      ]
+    },
+    {
+      "id": "ordvault",
+      "name": "Ordvault",
+      "icon": "assets/icons/project-ordvault.svg",
+      "url": "construction/?p=Ordvault",
+      "status": "soon",
+      "statusLabel": "encrypting",
+      "description": "Ordvault is a proposed collection of software libraries distributed on-chain through Bitcoin. It investigates long-lived software publishing and new ways to make code artifacts retrievable beyond conventional hosting.",
+      "points": [
+        "Bitcoin-hosted software libraries",
+        "On-chain distribution experiments",
+        "Currently under construction"
+      ],
+      "tags": [
+        "bitcoin",
+        "archive",
+        "libraries"
+      ]
+    },
+    {
+      "id": "logo-tee",
+      "name": "Schwwaaa Logo Tee",
+      "kind": "merch",
+      "shop": {
+        "category": "shirts",
+        "type": "physical",
+        "price": 28,
+        "blurb": "Heavy cotton tee with the big blobby logo. Sizes S to XXL, picked at checkout.",
+        "icon": "👕",
+        "badge": "NEW",
+        "details": [
+          "S–XXL",
+          "100% cotton"
+        ],
+        "buyUrl": ""
+      }
+    },
+    {
+      "id": "directive-tee",
+      "name": "Build It. Break It. Together. Tee",
+      "kind": "merch",
+      "shop": {
+        "category": "shirts",
+        "type": "physical",
+        "price": 28,
+        "blurb": "Today's directive, worn on your torso.",
+        "icon": "👕",
+        "details": [
+          "S–XXL"
+        ],
+        "buyUrl": ""
+      }
+    },
+    {
+      "id": "sticker-pack",
+      "name": "Sticker Pack",
+      "kind": "merch",
+      "shop": {
+        "category": "stickers",
+        "type": "physical",
+        "price": 6,
+        "blurb": "Six die-cut vinyl stickers. Laptop-safe, bumper-adjacent.",
+        "icon": "✦",
+        "details": [
+          "6 stickers",
+          "Weatherproof"
+        ],
+        "buyUrl": ""
+      }
+    },
+    {
+      "id": "hazard-sticker",
+      "name": "DO NOT PRESS Sticker",
+      "kind": "merch",
+      "shop": {
+        "category": "stickers",
+        "type": "physical",
+        "price": 3,
+        "blurb": "For the button you know you are going to press.",
+        "icon": "⚠",
+        "status": "soldout",
+        "buyUrl": ""
+      }
+    },
+    {
+      "id": "tape-001",
+      "name": "Mystery Tape No. 001",
+      "kind": "merch",
+      "shop": {
+        "category": "tapes",
+        "type": "physical",
+        "price": 12,
+        "blurb": "A genuine old tape from the archive. Contents unverified. Each one is unique.",
+        "icon": "📼",
+        "badge": "LIMITED",
+        "details": [
+          "One of a kind",
+          "Ships in a bubble mailer"
+        ],
+        "buyUrl": ""
+      }
+    }
+  ]
+}

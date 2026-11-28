@@ -8,36 +8,44 @@ The original 1999 description follows: a responsive late-90s portal: a kids-TV-n
 
 ## Files
 
-| File | What it is |
+| Path | What it is |
 |---|---|
-| `index.html` | Home. All 17 projects as cards, featured-project TV, news, newsletter signup widget, footer. |
-| `projects.html` | Full catalog. 17 detailed entries; no search field. |
-| `construction.html` | ONE page for every unfinished section: `construction.html?p=Labs`, `?p=Careers`, `?p=Viewfinder`… |
+| `index.html` | Home (`/`). Product cards (built from `products.json`), featured-project TV, news, newsletter signup widget, footer. |
+| `products/` | The catalog (`/products/`). Directory and detail entries are built from `products.json`. |
+| `shop/` | The storefront (`/shop/`). Built from `products.json`. See [PRODUCTS.md](PRODUCTS.md). |
+| `contact/` | Contact form (`/contact/`). Connect it in `site-config.js`. |
+| `help/` | Help desk: FAQ and about us (`/help/`). |
+| `construction/` | ONE page for every unfinished section: `/construction/?p=Labs`, `?p=Careers`, `?p=Viewfinder`… |
+| `projects.html`, `construction.html` | Tiny redirect stubs so old links keep working. Safe to leave. |
+| `products.json` | **The single source of truth for every product.** See [PRODUCTS.md](PRODUCTS.md). |
+| `catalog.js` | Loads `products.json` and builds the home cards and the Products page. |
 | `styles.css` | All styling. Every section has a PERIOD NOTE (how 1999 did it) and a NOW note (how this file fakes it). |
-| `site-config.js` | Edit ticker content, LIVE/UP NEXT status, stream links, and newsletter signup endpoint. |
-| `CHANGES-v1.1.md` | Exact requested changes, site operations, signup integration notes. |
-| `script.js` | Optional extras. The site works fully with JavaScript off. |
-| `assets/` | Logo, 2 KB background tiles, icons resized to 160 px (site is ~400 KB total, was ~10 MB). |
+| `site-config.js` | Edit ticker content, LIVE/UP NEXT status, stream links, contact form, and newsletter signup endpoint. |
+| `sitemap.xml`, `robots.txt` | For search engines. Add a line to the sitemap when you add a public page. |
+| `script.js` | Optional extras (webring, effects). Core content does not depend on it. |
+| `assets/` | Logo, background tiles, icons, illustrations. |
+| `CHANGES-v1.*.md` | Historical change notes. |
 
 ## Preview it
 
-Double-click `index.html`. No build step, no server needed.
+The site loads `products.json` with `fetch`, so preview it through a tiny local server (double-clicking `index.html` will not load the products):
+
+```bash
+python3 -m http.server 8000   # then open http://localhost:8000/
+```
 
 To see the intro again, close the tab and reopen. It plays once per browser session.
 
 ## Common edits
 
-**Add a project**
-1. Put its icon in `assets/icons/`.
-2. `index.html`: copy any `<a class="card" …>` line inside `.cards`, change the CH number, URL, icon, and name. (A blank template is in the comment above the catalog.)
-3. `projects.html`: copy any `<article class="detail" …>` block and edit it.
-4. `script.js`: add `['Name', 'URL']` to the `LIVE` list so the webring can visit it.
+**Add a product, change a price, or put one on sale**
+Edit `products.json` only. Home cards, the Products page, the shop and the webring all update from it. Full guide: [PRODUCTS.md](PRODUCTS.md).
 
 **Finish an under-construction page**
-Make the real page (copy `construction.html` as a starting shell), then change the links that point to `construction.html?p=ThatName`.
+Make the real page as a folder with an `index.html` (copy `help/index.html` as a starting shell) so its URL is clean (`/name/`), then change the links that point to `construction/?p=ThatName` and add it to `sitemap.xml`.
 
 **Fill in the missing blurbs**
-All 17 entries have descriptions in v1.3. See `PROJECT-COPY-SOURCES.md` for editorial provenance and review flags.
+All 17 entries have descriptions (they live in `products.json`). See `PROJECT-COPY-SOURCES.md` for editorial provenance and review flags.
 
 **Change a color**
 Edit the variables at the top of `styles.css`. Keep to web-safe hex: each pair must be 00, 33, 66, 99, CC, or FF.

@@ -7,6 +7,25 @@
   const $  = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The site root (the folder this script lives in), so paths work from /, /shop/, /construction/ ...
+  const ROOT = new URL('.', document.currentScript.src).href;
+
+  /* External links (any other site or subdomain) open in a new tab, safely, with a
+     screen-reader hint. Covers every static link; catalog.js does the same for generated ones. */
+  $$('a[href^="http"]').forEach(a => {
+    let external = false;
+    try { external = new URL(a.href).host !== location.host; } catch (e) { /* ignore */ }
+    if (!external) return;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    if (a.querySelector('.sr-only')) return;
+    const label = a.getAttribute('aria-label');
+    if (label) { if (!/new tab/i.test(label)) a.setAttribute('aria-label', label + ' (opens in a new tab)'); return; }
+    const hint = document.createElement('span');
+    hint.className = 'sr-only';
+    hint.textContent = ' (opens in a new tab)';
+    a.append(hint);
+  });
 
   // Browser storage can be blocked (private windows, strict settings).
   // Wrapping it means a blocked browser just "forgets" instead of crashing.
@@ -16,24 +35,15 @@
   };
 
   /* ------------------------------------------------------------------
-     THE LINK LIST — used by the webring, "random", and construction page.
-     ADD A NEW PROJECT: add one line here, then copy a card in index.html
-     and a .detail block in projects.html.
+     THE LINK LIST — the webring and "random" read the live projects straight
+     from products.json, so there is nothing to keep in sync here.
      ------------------------------------------------------------------ */
-  const LIVE = [
-    ['Videobeaux',             'https://videobeaux.online'],
-    ['AdSlicer',               'https://schwwaaa.github.io/AdSlicer/'],
-    ['drop-zone-ops',          'https://schwwaaa.github.io/drop-zone-ops/'],
-    ['huff',                   'https://schwwaaa.github.io/huff'],
-    ['Raspi Composite Player', 'https://schwwaaa.github.io/raspi-composite-player/'],
-    ['mastacraf',              'https://schwwaaa.github.io/mastacraf/'],
-    ['VideoSampler10_VS10',    'https://schwwaaa.github.io/VideoSampler10_VS10/'],
-    ['Webglo',                 'https://webglo.online'],
-    ['TURRRBO',                'https://schwwaaa.github.io/TURRRBO/'],
-    ['junkpile',               'https://schwwaaa.github.io/junkpile/'],
-    ['Illogica Factory',       'https://schwwaaa.github.io/illogica-factory'],
-    ['obs-relay',              'https://schwwaaa.github.io/obs-relay/'],
-  ];
+  let liveList;
+  const loadLive = () => liveList || (liveList = fetch(ROOT + 'products.json')
+    .then(r => r.json())
+    .then(d => (d.products || [])
+      .filter(p => p.kind !== 'merch' && p.status !== 'soon' && /^https?:/i.test(p.url || ''))
+      .map(p => [p.name, p.url])));
 
   /* ------------------------------------------------------------------
      CORPORATE DREAMS TV — six different original GIF channels.
@@ -61,12 +71,18 @@
   }
 
   /* ------------------------------------------------------------------
-     1. FAKE FLASH INTRO — plays once per browser session.
+     1. FAKE FLASH INTRO — only for someone arriving at the home page from
+     outside. Visiting ANY page marks this browser tab as "inside", so going
+     Home from /shop/ (or anywhere else on the site) never replays it.
      sessionStorage is wiped when the tab closes, so returning tomorrow
-     shows it again, but clicking around today does not.
+     shows it again.
      ------------------------------------------------------------------ */
   const intro = $('#intro');
-  if (intro && !calm && !store.get('schw-intro', 'session')) {
+  let fromInside = false;
+  try { fromInside = new URL(document.referrer).origin === location.origin; } catch (e) { /* no referrer */ }
+  const skipIntro = fromInside || store.get('schw-intro', 'session');
+  store.set('schw-intro', '1', 'session');
+  if (intro && !calm && !skipIntro) {
     intro.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     const bar = $('.bar i', intro), pct = $('.pct', intro);
@@ -77,7 +93,6 @@
       clearInterval(tick); clearTimeout(closeTimer);
       intro.hidden = true;
       document.documentElement.style.overflow = '';
-      store.set('schw-intro', '1', 'session');
       const main = $('#main'); if (main) main.focus({ preventScroll: true });
     };
     const tick = setInterval(() => {
@@ -443,14 +458,18 @@
      A real webring linked strangers' sites in a circle; ours circles
      through your own projects.
      ------------------------------------------------------------------ */
-  let ringPos = Math.floor(Math.random() * LIVE.length);
-  const go = n => { ringPos = (n + LIVE.length) % LIVE.length; window.location.href = LIVE[ringPos][1]; };
+  let ringPos = null;
   $$('[data-ring]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     const dir = a.dataset.ring;
-    if (dir === 'next') go(ringPos + 1);
-    else if (dir === 'prev') go(ringPos - 1);
-    else go(Math.floor(Math.random() * LIVE.length));
+    loadLive().then(LIVE => {
+      if (!LIVE.length) return;
+      if (ringPos === null) ringPos = Math.floor(Math.random() * LIVE.length);
+      const go = n => { ringPos = (n + LIVE.length) % LIVE.length; window.location.href = LIVE[ringPos][1]; };
+      if (dir === 'next') go(ringPos + 1);
+      else if (dir === 'prev') go(ringPos - 1);
+      else go(Math.floor(Math.random() * LIVE.length));
+    }).catch(() => { /* offline: the ring just stays put */ });
   }));
 
   /* ------------------------------------------------------------------
@@ -458,7 +477,7 @@
      ------------------------------------------------------------------ */
 
   /* ------------------------------------------------------------------
-     11. UNDER CONSTRUCTION — one page, many names: construction.html?p=Labs
+     11. UNDER CONSTRUCTION — one page, many names: /construction/?p=Labs
      ------------------------------------------------------------------ */
   const PAGES = {
     'Info Booth':     ['assets/map/map-info-booth.svg',     'Visitor center and orientation. Free maps, questionable directions.'],
@@ -489,11 +508,11 @@
     document.title = `${name} — UNDER CONSTRUCTION — schwwaaa`;
     $('#dig-name').textContent = name;
     $('#dig-blurb').textContent = blurb;
-    const img = $('#dig-icon'); img.src = icon;
+    const img = $('#dig-icon'); img.src = ROOT + icon;
     const list = $('.otherpages');
     if (list) list.innerHTML = Object.entries(PAGES)
       .filter(([k]) => k !== key)
-      .map(([k, [ic]]) => `<a href="construction.html?p=${encodeURIComponent(k)}"><img src="${ic}" alt="">${k}</a>`)
+      .map(([k, [ic]]) => `<a href="?p=${encodeURIComponent(k)}"><img src="${ROOT}${ic}" alt="">${k}</a>`)
       .join('');
   }
 })();

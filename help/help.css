@@ -1,0 +1,69 @@
+/* ==========================================================================
+   SCHWWAAA HELP DESK — builds on ../styles.css. Native <details> accordions,
+   so it works without JavaScript and is fully keyboard/screen-reader friendly.
+   ========================================================================== */
+.help-main { max-width: 760px; margin: 0 auto; padding: 26px 16px 12px; }
+
+.help-intro { text-align: center; margin-bottom: 24px; }
+.help-kicker { display: inline-block; padding: 1px 10px; background: var(--ink); color: var(--must); border-radius: 999px; font: bold 10px var(--f-mono); letter-spacing: 1px; }
+.help-intro h1 { margin: 8px 0 8px; font: bold 38px/1.05 var(--f-loud); letter-spacing: -.5px; }
+.help-intro h1 span { background: linear-gradient(transparent 58%, var(--coral) 58% 90%, transparent 90%); }
+.help-intro p { max-width: 480px; margin: 0 auto; font-size: 13px; line-height: 1.6; }
+
+/* quick-link tiles */
+.help-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 34px; }
+.help-tiles a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px 10px; text-align: center; text-decoration: none; color: var(--ink) !important; background: var(--paper); border: 3px solid var(--ink); border-radius: 18px 6px 18px 6px; box-shadow: 4px 4px 0 var(--ink); transition: transform .12s; }
+.help-tiles a:nth-child(1) { background: var(--ice); }
+.help-tiles a:nth-child(2) { background: #E6D2FF; }
+.help-tiles a:nth-child(3) { background: var(--cream); }
+.help-tiles a:nth-child(4) { background: var(--peach); }
+.help-tiles a:hover { transform: translateY(-3px) rotate(-1deg); }
+.help-tiles a:focus-visible { outline: 3px dashed var(--peri); outline-offset: 3px; }
+.t-ico { font-size: 28px; line-height: 1.2; }
+.help-tiles b { font: bold 12px/1.2 var(--f-head); }
+.help-tiles small { font-size: 10px; color: #555588; line-height: 1.3; }
+
+/* sections */
+.help-box { padding: 6px 18px 18px; scroll-margin-top: 30px; }
+.faq { padding-top: 14px; display: grid; gap: 10px; }
+
+details { background: var(--paper); border: 3px solid var(--ink); border-radius: 14px 5px 14px 5px; box-shadow: 3px 3px 0 var(--ink); }
+details[open] { background: #fffef0; }
+summary { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; font: bold 13px/1.3 var(--f-head); list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; flex: 0 0 22px; height: 22px; display: grid; place-items: center; background: var(--must); border: 2px solid var(--ink); border-radius: 50%; font: bold 15px/1 var(--f-mono); transition: transform .15s; }
+details[open] > summary::before { content: "\2212"; background: var(--teal); }
+summary:hover { background: var(--ice); border-radius: 11px 2px 0 0; }
+summary:focus-visible { outline: 3px dashed var(--peri); outline-offset: 2px; }
+details p { margin: 0; padding: 2px 14px 14px 44px; font-size: 12.5px; line-height: 1.65; }
+
+/* about */
+.about-body { position: relative; padding-top: 14px; }
+.about-body p { margin: 0 0 10px; font-size: 13px; line-height: 1.65; }
+.about-art { float: right; width: 120px; margin: -4px 0 6px 12px; }
+.about-body h3 { clear: both; margin: 14px 0 8px; font: bold 14px var(--f-head); text-transform: lowercase; }
+.about-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+.about-chips li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; text-align: center; font: bold 10px/1.2 var(--f-head); text-transform: lowercase; background: var(--cream); border: 2px solid var(--ink); border-radius: 12px; }
+.about-chips li:nth-child(4n+2) { background: var(--ice); }
+.about-chips li:nth-child(4n+3) { background: var(--peach); }
+.about-chips li:nth-child(4n+4) { background: #E6D2FF; }
+.about-chips img { width: 38px; height: 38px; }
+.about-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0 !important; }
+
+/* still stuck */
+.help-cta { margin: 34px 0 10px; padding: 18px 16px 20px; text-align: center; background: var(--peri); color: var(--paper); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--ink); }
+.help-cta h2 { margin: 0 0 4px; font: bold 24px var(--f-loud); text-shadow: 2px 2px 0 var(--ink); }
+.help-cta p { margin: 0 0 12px; font-size: 13px; }
+
+@media (max-width: 760px) {
+  .help-main { padding: 20px 10px 8px; }
+  .help-intro h1 { font-size: 30px; }
+  .help-tiles { grid-template-columns: 1fr 1fr; }
+  .help-box { padding: 6px 12px 14px; }
+  details p { padding-left: 14px; }
+  .about-art { width: 84px; }
+  .about-chips { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .help-tiles a, summary::before { transition: none !important; }
+}
