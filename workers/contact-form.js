@@ -10,7 +10,7 @@
    ========================================================================== */
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSev6QFhC28NCI8HGsEuKnCw_DWmiZBHrvsoRzMkidKssJRJ2g/formResponse';
 // topic: entry number of the "What's this about?" question. Empty = write it atop the message.
-const FIELDS = { name: 'entry.1580295316', email: 'entry.1382779836', message: 'entry.1740828291', topic: '' };
+const FIELDS = { name: 'entry.1580295316', email: 'entry.1382779836', message: 'entry.1740828291', topic: 'entry.1620273792' };
 
 export default {
   async fetch(request, env) {

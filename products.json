@@ -4,11 +4,12 @@
   "products": [
     {
       "id": "videobeaux",
+      "featured": true,
+      "tryUrl": "https://buy.polar.sh/polar_cl_jM1yhzpj6jM9r3eSvSiR5VDZKZQHf9QFbD1GW2Jro1F",
       "name": "Videobeaux",
       "icon": "assets/icons/videobeaux.png",
       "url": "https://videobeaux.online",
       "status": "live",
-      "statusLabel": "streaming",
       "tagline": "Broadcast the unreal.",
       "description": "Videobeaux is a locally running video-processing toolkit for artists. Build multi-effect pipelines in its node-based editor or automate them from the command line; its collection spans glitch, compositing, temporal effects, captioning, and editing.",
       "points": [
@@ -29,16 +30,22 @@
         "blurb": "Your friendly multilateral video toolkit. Instant license key, lifetime updates.",
         "badge": "NEW",
         "buyUrl": ""
+      },
+      "onAir": {
+        "order": 1,
+        "kicker": "NOW ON THE AIR",
+        "blurb": "Broadcast the unreal. Your friendly multilateral video toolkit built for artists by artists.",
+        "button": "PLAY NOW"
       }
     },
     {
       "id": "adslicer",
+      "featured": true,
       "free": true,
       "name": "AdSlicer",
       "icon": "assets/icons/adslicer.png",
       "url": "https://adslicer.schwwaaa.net/",
       "status": "live",
-      "statusLabel": "on air",
       "description": "AdSlicer helps archivists clean up VHS captures and recorded television by detecting potential commercial breaks and splitting the recording into program and advertisement segments. It is designed to reduce repetitive manual editing while retaining useful archival information.",
       "points": [
         "Commercial-break detection and splitting",
@@ -59,7 +66,6 @@
       "icon": "assets/icons/dropzoneops.png",
       "url": "https://dropzoneops.schwwaaa.net",
       "status": "live",
-      "statusLabel": "on air",
       "description": "Drop Zone Ops is a browser-based M3U playlist builder for independent broadcasters. Drop in local files, folders, or media URLs; arrange the order, label commercials and bumpers, and export a playlist for VLC or OBS.",
       "points": [
         "Drag-and-drop playlist assembly",
@@ -75,12 +81,12 @@
     },
     {
       "id": "huff",
+      "featured": true,
       "free": true,
       "name": "huff",
       "icon": "assets/icons/huff.png",
       "url": "https://huff.schwwaaa.net",
       "status": "live",
-      "statusLabel": "on air",
       "description": "huff is a real-time video-glitch and datamoshing application for live visual performance. Feed it a camera or video file, manipulate feedback, warps, scanlines, and other distortions, and route the results to a separate output window.",
       "points": [
         "Real-time video and camera processing",
@@ -102,7 +108,6 @@
       "icon": "assets/icons/rpi.png",
       "url": "https://schwwaaa.github.io/raspi-composite-player/",
       "status": "live",
-      "statusLabel": "on air",
       "description": "A straightforward media player built for the Raspberry Pi 3 Model B+ and its analog composite video output. The project explores playing digital media through older display hardware, particularly CRT-style video setups.",
       "points": [
         "Raspberry Pi media playback",
@@ -123,7 +128,6 @@
       "icon": "assets/icons/mastacraf.png",
       "url": "https://mastacraf.schwwaaa.net",
       "status": "live",
-      "statusLabel": "on air",
       "description": "mastacraf is a Rust command-line audio-mastering workflow powered by FFmpeg. Analyze a track, apply preset-driven loudness and peak targets, and generate reports with before-and-after audio measurements and visuals.",
       "points": [
         "Audio analysis and mastering presets",
@@ -139,11 +143,12 @@
     },
     {
       "id": "vs10",
+      "featured": true,
+      "tryUrl": "",
       "name": "VideoSampler10_VS10",
       "icon": "assets/icons/vs10.png",
-      "url": "https://vs10.schwwaaa.net",
+      "url": "https://vs10-demo.schwwaaa.net",
       "status": "live",
-      "statusLabel": "on air",
       "description": "VideoSampler10 (VS10) is a compact browser-based video sampler. Load local video, slice moments into a set of playable pads, and perform with clips through a simple hands-on interface.",
       "points": [
         "Local-video sampling",
@@ -162,6 +167,13 @@
         "type": "digital",
         "blurb": "The tiny browser video sampler, with extra pads and project saving.",
         "buyUrl": ""
+      },
+      "onAir": {
+        "order": 4,
+        "kicker": "PRESS PLAY",
+        "title": "VideoSampler10",
+        "blurb": "A tiny browser-based video sampler for slicing local video into playable pads.",
+        "button": "PLAY NOW"
       }
     },
     {
@@ -171,7 +183,6 @@
       "icon": "assets/icons/webglo.png",
       "url": "https://webglo.online",
       "status": "live",
-      "statusLabel": "glowing",
       "description": "Webglo (WebGL Ordinals) explores video art that can live outside a conventional platform. Small HTML, JavaScript, and WebGL works are published using Bitcoin Ordinals so the artwork can be shared and rendered in a browser as a decentralized digital object.",
       "points": [
         "Browser-rendered video and generative art",
@@ -183,7 +194,13 @@
         "bitcoin",
         "video art"
       ],
-      "home": true
+      "home": true,
+      "onAir": {
+        "order": 3,
+        "kicker": "GLOWING IN THE DARK",
+        "blurb": "Decentralized video art on the Bitcoin blockchain.",
+        "button": "PLAY NOW"
+      }
     },
     {
       "id": "turrrbo",
@@ -192,7 +209,6 @@
       "icon": "assets/icons/turrrbo.png",
       "url": "https://turrrbo.schwwaaa.net",
       "status": "live",
-      "statusLabel": "on air",
       "description": "TURRRBO is a desktop image-generation experiment built around pretrained StyleGAN2 models. It explores navigating a model’s latent space to produce and discover unusual synthesized imagery.",
       "points": [
         "Pretrained StyleGAN2 image models",
@@ -212,7 +228,6 @@
       "icon": "assets/icons/junkpile.png",
       "url": "https://junkpile.schwwaaa.net",
       "status": "live",
-      "statusLabel": "on air",
       "description": "junkpile is a growing assortment of code templates for live visual art. It collects reusable starting points and experiments for artists who would rather adapt a working sketch than build every visual system from scratch.",
       "points": [
         "Reusable creative-code templates",
@@ -233,7 +248,6 @@
       "icon": "assets/icons/illogicafactory.png",
       "url": "https://illogicafactory.schwwaaa.net",
       "status": "live",
-      "statusLabel": "smokin'",
       "description": "Illogica Factory is an experiment in automated AI cannibalism: an intentionally strange environment for testing creative automation and what happens when generative systems feed back into themselves. Part playground, part research workshop.",
       "points": [
         "Generative feedback experiments",
@@ -244,7 +258,18 @@
         "ai",
         "automation",
         "lab"
-      ]
+      ],
+      "onAir": {
+        "order": 2,
+        "kicker": "NEW FROM SCHWWAAA LABS",
+        "blurb": "Automated AI cannibalism. A creative automation lab where logic goes to die and features are born.",
+        "button": "ENTER THE FACTORY"
+      },
+      "ad": {
+        "eyebrow": "NEW FROM SCHWWAAA LABS",
+        "flash": "MAKE LOGIC BEND!",
+        "button": "ENTER"
+      }
     },
     {
       "id": "obs-relay",
@@ -253,7 +278,6 @@
       "icon": "assets/icons/obsrelay.png",
       "url": "https://obsrelay.schwwaaa.net/",
       "status": "live",
-      "statusLabel": "on air",
       "description": "obs-relay is a remote-control and automation project for OBS Studio. It explores the OBS control API and helps run media playlists, including event-driven progression from one video to the next during a broadcast.",
       "points": [
         "OBS control and API exploration",
@@ -272,7 +296,6 @@
       "icon": "assets/icons/project-viewfinder.svg",
       "url": "construction/?p=Viewfinder",
       "status": "soon",
-      "statusLabel": "observing",
       "description": "Viewfinder is a proposed unified API for EVM blockchain explorers. Its goal is to reduce the need to implement a different integration for every explorer by putting common queries behind a consistent interface.",
       "points": [
         "EVM explorer integration",
@@ -283,7 +306,8 @@
         "api",
         "evm",
         "observability"
-      ]
+      ],
+      "tagline": "One API for most EVM blockchain explorers and their clones."
     },
     {
       "id": "api-gateway",
@@ -291,7 +315,6 @@
       "icon": "assets/icons/project-api-gateway.svg",
       "url": "construction/?p=Api-gateway",
       "status": "soon",
-      "statusLabel": "ratelimiting",
       "description": "Api-gateway is a planned reusable starting point for web-service infrastructure. The concept packages routing, throttling, and other common backend concerns into a template so projects can begin with a clearer foundation.",
       "points": [
         "Reusable backend scaffolding",
@@ -302,7 +325,8 @@
         "backend",
         "routing",
         "template"
-      ]
+      ],
+      "tagline": "A prebuilt, scalable API template for getting real infrastructure online faster."
     },
     {
       "id": "scoping-voices",
@@ -310,7 +334,6 @@
       "icon": "assets/icons/project-scoping-voices.svg",
       "url": "construction/?p=Scoping-voices",
       "status": "soon",
-      "statusLabel": "listening",
       "description": "Scoping-voices is a proposed way to capture and organize stakeholder feedback. It explores moving from scattered calls, surveys, and spoken input toward a more structured record of what people are actually asking for.",
       "points": [
         "Stakeholder voice and feedback capture",
@@ -321,7 +344,8 @@
         "voice",
         "feedback",
         "research"
-      ]
+      ],
+      "tagline": "Stakeholder voices captured, mashed, and archived."
     },
     {
       "id": "kowabungataug",
@@ -329,7 +353,6 @@
       "icon": "assets/icons/project-kowabungataug.svg",
       "url": "construction/?p=Kowabungataug",
       "status": "soon",
-      "statusLabel": "unleashing",
       "description": "Kowabungataug is the working title for an upcoming experiment concerned with scam calls. The project is still being scoped, with audio, interaction, and research questions guiding its direction.",
       "points": [
         "Scam-call research",
@@ -340,7 +363,8 @@
         "research",
         "calls",
         "pending"
-      ]
+      ],
+      "tagline": "Code name for an upcoming project about scam calls. Newsletter transmission pending."
     },
     {
       "id": "ordvault",
@@ -348,7 +372,6 @@
       "icon": "assets/icons/project-ordvault.svg",
       "url": "construction/?p=Ordvault",
       "status": "soon",
-      "statusLabel": "encrypting",
       "description": "Ordvault is a proposed collection of software libraries distributed on-chain through Bitcoin. It investigates long-lived software publishing and new ways to make code artifacts retrievable beyond conventional hosting.",
       "points": [
         "Bitcoin-hosted software libraries",
@@ -359,7 +382,8 @@
         "bitcoin",
         "archive",
         "libraries"
-      ]
+      ],
+      "tagline": "A collection of software libraries hosted on-chain via Bitcoin."
     },
     {
       "id": "logo-tee",
@@ -423,7 +447,40 @@
       }
     },
     {
+      "id": "ggbbb-pond-home-sessions-vhs",
+      "category": "releases",
+      "name": "ggbbb pond home sessions VHS",
+      "kind": "merch",
+      "tags": [
+        "vhs",
+        "release"
+      ],
+      "shop": {
+        "type": "physical",
+        "blurb": "Home sessions on VHS. Details coming soon.",
+        "icon": "📼",
+        "buyUrl": ""
+      }
+    },
+    {
+      "id": "schwwaaa-best-of-vol-1-dvd",
+      "category": "releases",
+      "name": "schwwaaa Best Of Vol. 1 DVD",
+      "kind": "merch",
+      "tags": [
+        "dvd",
+        "release"
+      ],
+      "shop": {
+        "type": "physical",
+        "blurb": "The first best-of collection, on DVD. Details coming soon.",
+        "icon": "💿",
+        "buyUrl": ""
+      }
+    },
+    {
       "id": "tape-001",
+      "category": "rares",
       "name": "Mystery Tape No. 001",
       "kind": "merch",
       "shop": {

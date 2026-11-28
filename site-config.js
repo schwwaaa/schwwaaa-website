@@ -30,7 +30,7 @@ window.SCHWWAAA_CONFIG = {
       id: '1FAIpQLSev6QFhC28NCI8HGsEuKnCw_DWmiZBHrvsoRzMkidKssJRJ2g',
       // topic: the entry number of a "What's this about?" question. While empty, the topic is
       // written at the top of the message instead.
-      fields: { name: 'entry.1580295316', email: 'entry.1382779836', message: 'entry.1740828291', topic: '' },
+      fields: { name: 'entry.1580295316', email: 'entry.1382779836', message: 'entry.1740828291', topic: 'entry.1620273792' },
     },
     // Cloudflare Turnstile "are you human" box. Paste the SITE key (public). Empty = no box.
     // Never put the SECRET key in this file.

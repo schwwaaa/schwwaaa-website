@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 230" role="img" aria-label="Two noodle-armed employees dancing"><title>Two noodle-armed employees dancing</title>
+<style>
+  .left  { transform-origin: 72px 214px;  animation: groove-l 1.1s ease-in-out infinite alternate; }
+  .right { transform-origin: 184px 214px; animation: groove-r 1.1s ease-in-out infinite alternate; }
+  .note  { animation: note 2.2s ease-in-out infinite alternate; }
+  .note.two { animation-delay: -1.1s; }
+  @keyframes groove-l { from { transform: rotate(-6deg); } to { transform: rotate(6deg) translateY(-6px); } }
+  @keyframes groove-r { from { transform: rotate(6deg) translateY(-6px); } to { transform: rotate(-6deg); } }
+  @keyframes note { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+  @media (prefers-reduced-motion: reduce) { .left, .right, .note { animation: none; } }
+</style>
+<ellipse cx="130" cy="220" rx="116" ry="8" fill="#333366" opacity=".15"/>
+
+<!-- dancer one: one arm up, one leg kicking -->
+<g class="left" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M68 138 C62 164 62 188 56 212" stroke="#333366" stroke-width="20"/>
+  <path d="M84 138 C100 160 122 160 128 184" stroke="#333366" stroke-width="20"/>
+  <path d="M44 212 H62" stroke="#FF6666" stroke-width="12"/>
+  <path d="M126 188 L140 180" stroke="#FF6666" stroke-width="12"/>
+  <path d="M62 80 C34 78 20 56 24 28" stroke="#6666FF" stroke-width="12"/>
+  <path d="M88 82 C112 96 108 118 130 112" stroke="#6666FF" stroke-width="12"/>
+  <path d="M58 74 Q75 62 94 76 L96 142 Q74 152 56 142 Z" fill="#FFCC33" stroke="none"/>
+  <path d="M64 80 C54 82 46 78 40 72" stroke="#FFCC33" stroke-width="15"/>
+  <path d="M86 82 C94 86 98 92 102 96" stroke="#FFCC33" stroke-width="15"/>
+  <path d="M72 66 L70 54" stroke="#6666FF" stroke-width="11"/>
+  <circle cx="68" cy="45" r="15" fill="#6666FF" stroke="none"/>
+  <path d="M52 44 Q50 24 72 27 Q88 31 83 46 Q76 34 62 39 Z" fill="#333366" stroke="none"/>
+</g>
+
+<!-- dancer two: both arms in the air -->
+<g class="right" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M176 152 C174 176 160 190 164 212" stroke="#6666FF" stroke-width="14"/>
+  <path d="M196 152 C206 174 212 190 206 212" stroke="#6666FF" stroke-width="14"/>
+  <path d="M150 212 H170" stroke="#333366" stroke-width="12"/>
+  <path d="M204 212 H224" stroke="#333366" stroke-width="12"/>
+  <path d="M174 86 C150 82 144 58 158 40" stroke="#FF6666" stroke-width="12"/>
+  <path d="M196 86 C226 84 236 62 228 38" stroke="#FF6666" stroke-width="12"/>
+  <path d="M172 78 Q186 68 200 78 L220 156 Q186 170 152 156 Z" fill="#33CCCC" stroke="none"/>
+  <path d="M186 74 L188 62" stroke="#FF6666" stroke-width="11"/>
+  <circle cx="190" cy="53" r="15" fill="#FF6666" stroke="none"/>
+  <path d="M174 55 Q170 32 194 35 Q214 39 208 62 Q216 76 202 74 Q206 48 186 45 Q180 46 174 55 Z" fill="#333366" stroke="none"/>
+</g>
+
+<g fill="#333366">
+  <g class="note"><ellipse cx="112" cy="46" rx="7" ry="5"/><path d="M116 46 V20 L128 26 V32 L119 28 V46 Z"/></g>
+  <g class="note two"><ellipse cx="244" cy="104" rx="7" ry="5"/><path d="M248 104 V78 L259 84 V90 L251 86 V104 Z"/></g>
+</g>
+</svg>

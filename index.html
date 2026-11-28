@@ -252,45 +252,16 @@
               </div>
             </section>
 
-            <!-- ON THE AIR: featured-project TV. Only projects that already
-               have written copy are featured here. Add a slide by copying one. -->
+            <!-- ON THE AIR: slides are built from products.json (every entry with an
+               "onAir" block). The slide below only shows until they arrive. -->
             <section class="onair" aria-label="Featured projects">
               <div class="screen">
                 <div class="slide on" style="--slide-bg:#FFCC33">
-                  <img src="assets/icons/videobeaux.png" alt="">
                   <div>
-                    <span class="kicker">&#9679; NOW ON THE AIR</span>
-                    <h3>Videobeaux</h3>
-                    <p>Broadcast the unreal. Your friendly multilateral video toolkit built for artists by artists.</p>
-                    <a class="play-btn" href="https://videobeaux.online" target="_blank" rel="noopener noreferrer">&#9654; PLAY NOW</a>
-                  </div>
-                </div>
-                <div class="slide" style="--slide-bg:#99CC99">
-                  <img src="assets/icons/illogicafactory.png" alt="">
-                  <div>
-                    <span class="kicker">&#9679; NEW FROM SCHWWAAA LABS</span>
-                    <h3>Illogica Factory</h3>
-                    <p>Automated AI cannibalism. A creative automation lab where logic goes to die and features are
-                      born.</p>
-                    <a class="play-btn" href="https://schwwaaa.github.io/illogica-factory" target="_blank" rel="noopener noreferrer">&#9654; ENTER THE FACTORY</a>
-                  </div>
-                </div>
-                <div class="slide" style="--slide-bg:#CC99FF">
-                  <img src="assets/icons/webglo.png" alt="">
-                  <div>
-                    <span class="kicker">&#9679; GLOWING IN THE DARK</span>
-                    <h3>Webglo</h3>
-                    <p>Decentralized video art on the Bitcoin blockchain.</p>
-                    <a class="play-btn" href="https://webglo.online" target="_blank" rel="noopener noreferrer">&#9654; PLAY NOW</a>
-                  </div>
-                </div>
-                <div class="slide" style="--slide-bg:#33CCCC">
-                  <img src="assets/icons/vs10.png" alt="">
-                  <div>
-                    <span class="kicker">&#9679; PRESS PLAY</span>
-                    <h3>VideoSampler10</h3>
-                    <p>A tiny browser-based video sampler for slicing local video into playable pads.</p>
-                    <a class="play-btn" href="https://schwwaaa.github.io/VideoSampler10_VS10/" target="_blank" rel="noopener noreferrer">&#9654; PLAY NOW</a>
+                    <span class="kicker">&#9679; STAND BY</span>
+                    <h3>schwwaaa TV</h3>
+                    <p>Tools, experiments and platforms.</p>
+                    <a class="play-btn" href="products/">&#9654; SEE EVERYTHING</a>
                   </div>
                 </div>
               </div>
@@ -314,10 +285,7 @@
               </div>
             </section>
 
-            <!-- PROJECT CATALOG — all 17. Template for a new card:
-               <a class="card" href="URL"><span class="ch"><span>CH18</span><span>&#9733;</span></span>
-                 <span class="art"><img src="assets/icons/NAME.png" alt=""></span>
-                 <b>Name</b><span class="go">view project &raquo;</span></a>      -->
+            <!-- PROJECT CATALOG — cards come from products.json ("home": true). -->
             <section class="box" id="projects" aria-labelledby="proj-title">
               <h2 id="proj-title"><span class="ico">&#9733;</span> project catalog <a href="products/">full catalog
                   &raquo;</a></h2>
@@ -387,13 +355,8 @@
             <span class="social-hub-bottom" aria-hidden="true">★ ★ ★</span>
           </section>
 
-          <section class="ad" aria-label="Advertisement">
-            <span class="eyebrow">NEW FROM SCHWWAAA LABS</span>
-            <strong>Illogica<br>Factory</strong>
-            <img src="assets/icons/illogicafactory.png" alt="">
-            <span class="flash">MAKE LOGIC BEND!</span>
-            <a class="play-btn" href="https://schwwaaa.github.io/illogica-factory" target="_blank" rel="noopener noreferrer">ENTER &rarr;</a>
-          </section>
+          <!-- Filled from products.json (the first entry with an "ad" block). -->
+          <section class="ad" aria-label="Advertisement" data-render="home-ad" hidden></section>
 
 
           <!-- COMING SOON TO THE CAMPUS temporarily disabled; retained for review

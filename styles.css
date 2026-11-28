@@ -514,6 +514,7 @@ table.layout > tbody > tr > td { vertical-align: top; padding: 0; }
 .news p { margin: 2px 0 0; font-size: 11px; }
 .news .more { display: block; padding: 5px 10px; font: bold 11px var(--f-head); }
 
+.ad[hidden] { display: none; }
 .ad { position: relative; margin: 0 0 22px; padding: 14px 10px 12px; text-align: center; background: var(--peri); color: var(--paper); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--ink); overflow: hidden; }
 .ad::before { content: "ad"; position: absolute; top: 6px; left: 8px; padding: 0 6px; background: var(--paper); color: var(--ink); border-radius: 999px; font: bold 9px var(--f-body); }
 .ad::after { content: ""; position: absolute; left: -34px; bottom: -34px; width: 90px; height: 90px; border-radius: 50%; background: var(--lav); z-index: 0; }

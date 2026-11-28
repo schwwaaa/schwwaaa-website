@@ -35,15 +35,39 @@
   };
 
   /* ------------------------------------------------------------------
-     THE LINK LIST — the webring and "random" read the live projects straight
-     from products.json, so there is nothing to keep in sync here.
+     THE CATALOG — the webring, the "on the air" TV, the ad box and the
+     under-construction page all read products.json, so there is nothing
+     to keep in sync here.
      ------------------------------------------------------------------ */
-  let liveList;
-  const loadLive = () => liveList || (liveList = fetch(ROOT + 'products.json')
-    .then(r => r.json())
-    .then(d => (d.products || [])
-      .filter(p => p.kind !== 'merch' && p.status !== 'soon' && /^https?:/i.test(p.url || ''))
-      .map(p => [p.name, p.url])));
+  let catalog;
+  const loadCatalog = () => catalog || (catalog = fetch(ROOT + 'products.json', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => (Array.isArray(d.products) ? d.products : []).filter(p => p && p.id && p.name && p.hidden !== true)));
+  const loadLive = () => loadCatalog().then(all => all
+    .filter(p => p.kind !== 'merch' && p.status !== 'soon' && /^https?:/i.test(p.url || ''))
+    .map(p => [p.name, p.url]));
+
+  // Small DOM helpers: everything from the JSON goes in as text, and only http(s) links are used.
+  const make = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  };
+  const webUrl = path => {
+    try { const u = new URL(String(path || ''), ROOT); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch (e) { return ''; }
+  };
+  const picture = src => { const i = make('img'); i.src = webUrl(src); i.alt = ''; return i; };
+  const linkTo = (cls, text, url) => {
+    const a = make('a', cls, text);
+    a.href = url;
+    if (new URL(url).host !== location.host) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.append(make('span', 'sr-only', ' (opens in a new tab)'));
+    }
+    return a;
+  };
 
   /* ------------------------------------------------------------------
      CORPORATE DREAMS TV — six different original GIF channels.
@@ -135,29 +159,67 @@
   /* ------------------------------------------------------------------
      3. ON THE AIR — rotate the featured project every 5 seconds.
      ------------------------------------------------------------------ */
-  const slides = $$('.onair .slide');
-  const dots = $('.onair .dots');
-  if (slides.length) {
+  const onair = $('.onair');
+  const rotate = slides => {
+    const dots = $('.dots', onair);
     let i = 0, timer;
     const show = n => {
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => s.classList.toggle('on', k === i));
       if (dots) $$('button', dots).forEach((d, k) => d.setAttribute('aria-pressed', String(k === i)));
-      const ch = $('.onair .chnum'); if (ch) ch.textContent = 'CH ' + String(i + 1).padStart(2, '0');
+      const ch = $('.chnum', onair); if (ch) ch.textContent = 'CH ' + String(i + 1).padStart(2, '0');
     };
     if (dots) slides.forEach((s, k) => {
-      const b = document.createElement('button');
+      const b = make('button');
       b.type = 'button';
       b.setAttribute('aria-label', 'Show ' + $('h3', s).textContent);
       b.addEventListener('click', () => { show(k); restart(); });
       dots.appendChild(b);
     });
-    const restart = () => { clearInterval(timer); if (!calm) timer = setInterval(() => show(i + 1), 5000); };
-    const box = $('.onair');
-    box.addEventListener('mouseenter', () => clearInterval(timer));
-    box.addEventListener('mouseleave', restart);
-    box.addEventListener('focusin', () => clearInterval(timer));
+    const restart = () => { clearInterval(timer); if (!calm && slides.length > 1) timer = setInterval(() => show(i + 1), 5000); };
+    onair.addEventListener('mouseenter', () => clearInterval(timer));
+    onair.addEventListener('mouseleave', restart);
+    onair.addEventListener('focusin', () => clearInterval(timer));
     show(0); restart();
+  };
+  if (onair) {
+    const COLORS = ['#FFCC33', '#99CC99', '#CC99FF', '#33CCCC'];
+    loadCatalog().then(all => {
+      const slides = all
+        .filter(p => p.onAir && webUrl(p.url))
+        .sort((x, y) => (x.onAir.order || 99) - (y.onAir.order || 99))
+        .map((p, k) => {
+          const slide = make('div', 'slide');
+          slide.style.setProperty('--slide-bg', COLORS[k % COLORS.length]);
+          const copy = make('div');
+          copy.append(
+            make('span', 'kicker', '● ' + (p.onAir.kicker || 'NOW ON THE AIR')),
+            make('h3', null, p.onAir.title || p.name),
+            make('p', null, p.onAir.blurb || p.tagline || p.description || ''),
+            linkTo('play-btn', '▶ ' + (p.onAir.button || 'PLAY NOW'), webUrl(p.url)));
+          slide.append(picture(p.icon), copy);
+          return slide;
+        });
+      if (!slides.length) return;          // keep the stand-by slide
+      $('.screen', onair).replaceChildren(...slides);
+      rotate(slides);
+    }).catch(() => { /* the stand-by slide stays */ });
+  }
+
+  /* The ad box: the first product with an "ad" block. No ad, no box. */
+  const adBox = $('[data-render="home-ad"]');
+  if (adBox) {
+    loadCatalog().then(all => {
+      const p = all.find(x => x.ad && webUrl(x.url));
+      if (!p) return;
+      adBox.replaceChildren(
+        make('span', 'eyebrow', p.ad.eyebrow || 'NEW'),
+        make('strong', null, p.name),
+        picture(p.icon),
+        make('span', 'flash', p.ad.flash || ''),
+        linkTo('play-btn', (p.ad.button || 'VISIT') + ' →', webUrl(p.url)));
+      adBox.hidden = false;
+    }).catch(() => { /* stays hidden */ });
   }
 
   /* ------------------------------------------------------------------
@@ -479,6 +541,7 @@
   /* ------------------------------------------------------------------
      11. UNDER CONSTRUCTION — one page, many names: /construction/?p=Labs
      ------------------------------------------------------------------ */
+  // Campus pages live here; unfinished projects are added from products.json.
   const PAGES = {
     'Info Booth':     ['assets/map/map-info-booth.svg',     'Visitor center and orientation. Free maps, questionable directions.'],
     'Contact':        ['assets/map/map-help-desk.svg',      'Contact channel under construction. A direct public contact address has not been configured yet.'],
@@ -493,26 +556,39 @@
     'Legal':          ['assets/map/map-investor-hall.svg',  'The fine print, being printed finer.'],
     'Privacy':        ['assets/map/map-help-desk.svg',      'Secured by paranoia.'],
     'Accessibility':  ['assets/map/map-info-booth.svg',     'Our accessibility statement.'],
-    'Viewfinder':     ['assets/icons/project-viewfinder.svg',    'One API for most EVM blockchain explorers and their clones.'],
-    'Api-gateway':    ['assets/icons/project-api-gateway.svg',   'A prebuilt, scalable API template for getting real infrastructure online faster.'],
-    'Scoping-voices': ['assets/icons/project-scoping-voices.svg','Stakeholder voices captured, mashed, and archived.'],
-    'Kowabungataug':  ['assets/icons/project-kowabungataug.svg', 'Code name for an upcoming project about scam calls. Newsletter transmission pending.'],
-    'Ordvault':       ['assets/icons/project-ordvault.svg',      'A collection of software libraries hosted on-chain via Bitcoin.'],
   };
   const site = $('.dig-site');
   if (site) {
     const asked = new URLSearchParams(location.search).get('p') || '';
-    const key = Object.keys(PAGES).find(k => k.toLowerCase() === asked.toLowerCase());
-    const name = key || 'This Page';
-    const [icon, blurb] = PAGES[key] || ['assets/map/map-info-booth.svg', 'Something is being dug up here.'];
-    document.title = `${name} — UNDER CONSTRUCTION — schwwaaa`;
-    $('#dig-name').textContent = name;
-    $('#dig-blurb').textContent = blurb;
-    const img = $('#dig-icon'); img.src = ROOT + icon;
-    const list = $('.otherpages');
-    if (list) list.innerHTML = Object.entries(PAGES)
-      .filter(([k]) => k !== key)
-      .map(([k, [ic]]) => `<a href="?p=${encodeURIComponent(k)}"><img src="${ROOT}${ic}" alt="">${k}</a>`)
-      .join('');
+    const dig = pages => {
+      const key = Object.keys(pages).find(k => k.toLowerCase() === asked.toLowerCase());
+      const name = key || 'This Page';
+      const [icon, blurb] = pages[key] || ['assets/map/map-info-booth.svg', 'Something is being dug up here.'];
+      document.title = `${name} — UNDER CONSTRUCTION — schwwaaa`;
+      $('#dig-name').textContent = name;
+      $('#dig-blurb').textContent = blurb;
+      $('#dig-icon').src = webUrl(icon);
+      const list = $('.otherpages');
+      if (list) list.replaceChildren(...Object.entries(pages)
+        .filter(([k]) => k !== key)
+        .map(([k, [ic]]) => {
+          const a = make('a');
+          a.href = '?p=' + encodeURIComponent(k);
+          a.append(picture(ic), k);
+          return a;
+        }));
+    };
+    loadCatalog().then(all => {
+      const pages = { ...PAGES };
+      all.forEach(p => {
+        // A project belongs here while its url points at construction/?p=Name
+        if (!String(p.url || '').startsWith('construction/')) return;
+        const key = new URL(p.url, ROOT).searchParams.get('p') || p.name;
+        pages[key] = [p.icon, p.tagline || p.description || 'Something is being dug up here.'];
+      });
+      dig(pages);
+      const count = $('#channel-count');
+      if (count) count.textContent = all.filter(p => p.kind !== 'merch').length + ' ';
+    }).catch(() => dig(PAGES));
   }
 })();

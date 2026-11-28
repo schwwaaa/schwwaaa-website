@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>schwwaaa products — software, free tools &amp; merch</title>
   <meta name="description"
-    content="Everything schwwaaa makes: video, audio and web tools, free and paid software, shirts, stickers, old tapes and projects still in the lab.">
+    content="Everything schwwaaa makes: video, audio and web tools, free and paid software, shirts, stickers, tapes, discs and projects still in the lab.">
   <meta name="author" content="schwwaaa">
   <meta property="og:title" content="schwwaaa products">
   <meta property="og:description" content="Tools, experiments and strange useful goods from schwwaaa.">
@@ -92,46 +92,79 @@
       <!-- ============ HERO ============ -->
       <section class="box shop-hero" aria-labelledby="shop-title">
         <div class="box-body">
-          <img class="shop-hero-art" src="../assets/people/hand.svg" alt="">
           <span class="shop-kicker">&#10022; EVERYTHING WE MAKE &#10022;</span>
-          <h1 id="shop-title">The Schwwaaa <span>Systems Registry</span></h1>
+          <h1 id="shop-title">The <img src="../assets/logo.png" alt="schwwaaa" width="640" height="160"> <span>Company Store</span></h1>
           <p>Tools, experiments, platforms and strange useful goods. Some are for sale, some you can just use, and some are still in the lab.</p>
-          <ul class="shop-how" aria-label="How checkout works">
-            <li><b>1</b><span>Pick something.</span></li>
-            <li><b>2</b><span>Buying? Check out securely on <u>Stripe</u> (goods) or <u>Polar</u> (software).</span></li>
-            <li><b>3</b><span>Get a download link, or wait by the mailbox.</span></li>
-          </ul>
+          <!-- decorative stickers -->
+          <div class="hero-art" aria-hidden="true">
+            <svg class="tag-shape" viewBox="0 0 100 100"><path d="M8 12 Q8 8 12 8 H50 L92 50 L50 92 L8 50 Z" fill="#FF99CC"/><circle cx="28" cy="28" r="8" fill="#FFFFFF"/></svg>
+            <svg class="burst" viewBox="0 0 100 100"><path d="M50 6 L61 37 L94 50 L61 63 L50 94 L39 63 L6 50 L39 37 Z" fill="#FFCC33"/></svg>
+            <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="36"/></svg>
+            <svg class="bag" viewBox="0 0 110 130"><path d="M35 46 V32 Q35 8 55 8 Q75 8 75 32 V46" fill="none"/><path d="M16 40 H94 L104 118 Q105 124 98 124 H12 Q5 124 6 118 Z" fill="#33CCCC"/><path d="M55 62 L61 76 L77 78 L65 89 L69 105 L55 96 L41 105 L45 89 L33 78 L49 76 Z" fill="#FFCC33"/></svg>
+            <svg class="tri" viewBox="0 0 100 100"><path d="M50 12 L90 84 H10 Z" fill="#FF6666"/></svg>
+            <svg class="squiggle" viewBox="0 0 140 40"><path d="M8 28 q15 -30 31 0 t31 0 t31 0 t31 0"/></svg>
+            <svg class="disc" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#CCFFFF"/><path d="M50 5 A45 45 0 0 1 95 50 L50 50 Z" fill="#FF99CC"/><path d="M50 95 A45 45 0 0 1 5 50 L50 50 Z" fill="#FFCC33"/><circle cx="50" cy="50" r="13" fill="#FFFFFF"/></svg>
+            <img class="dancers" src="../assets/people/dancers.svg" alt="">
+            <img class="hand" src="../assets/people/hand.svg" alt="">
+          </div>
         </div>
       </section>
 
       <div class="shop-announce" id="shop-announce" role="status" hidden></div>
 
-      <!-- ============ FILTERS ============ -->
-      <div class="shop-filters" id="shop-filters" role="group" aria-label="Filter products" hidden></div>
-
-      <!-- ============ SHELVES (all filled in by products.js from ../products.json) ============
-           An empty shelf stays hidden. -->
       <p class="shop-status" id="shop-status">Unpacking the boxes ...</p>
       <noscript><p class="shop-status">This page needs JavaScript to unpack its boxes. Sorry!</p></noscript>
 
-      <section class="box shop-catalog" data-shelf="goods" aria-labelledby="goods-title" hidden>
-        <h2 id="goods-title"><span class="ico">&#9733;</span> the goods <span class="shop-count"></span></h2>
-        <div class="shop-grid"></div>
+      <!-- ============ SHELVES (all filled in by products.js from ../products.json) ============
+           An empty shelf stays hidden. Featured is always on show. -->
+      <section class="box shop-catalog shelf-featured" data-shelf="featured" aria-labelledby="featured-title" hidden>
+        <h2 id="featured-title"><span class="ico" aria-hidden="true">&#9733;</span> featured <span class="shop-count"></span></h2>
       </section>
 
-      <section class="box shop-catalog shelf-free" data-shelf="free" aria-labelledby="free-title" hidden>
-        <h2 id="free-title"><span class="ico">&#10003;</span> free to use <span class="shop-count"></span></h2>
-        <div class="shop-grid"></div>
+      <!-- ============ SEARCH + FILTERS ============ -->
+      <section class="box finder" id="finder" aria-labelledby="finder-title" hidden>
+        <h2 id="finder-title"><span class="ico" aria-hidden="true">&#9906;</span> find something</h2>
+        <div class="box-body">
+          <form class="finder-search" id="finder-form" role="search">
+            <label class="sr-only" for="finder-q">Search products</label>
+            <input id="finder-q" type="search" placeholder="Search names, descriptions, tags ..." autocomplete="off" enterkeyhint="search">
+          </form>
+          <div class="finder-row">
+            <div class="shop-filters" id="shop-filters" role="group" aria-label="Filter by category"></div>
+            <button class="chip tag-toggle" id="tag-toggle" type="button" data-kind="tags" aria-expanded="false" aria-controls="tag-panel">
+              <span class="chip-art"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" stroke="#333366" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9 Q6 6 9 6 H25 L43 24 L24 43 L6 25 Z" fill="#FF99CC"/><circle cx="15" cy="15" r="4" fill="#FFFFFF"/><path d="M22 28 L30 20 M26 33 L34 25" fill="none"/></svg></span>
+              <span class="chip-label"><span class="tag-word">Browse </span>tags <span class="tag-caret" aria-hidden="true">&#9662;</span></span>
+            </button>
+          </div>
+          <div class="tag-panel" id="tag-panel" role="group" aria-label="Filter by tag" hidden></div>
+          <div class="finder-active" id="finder-active" hidden>
+            <span class="finder-count" id="finder-count" role="status"></span>
+            <span class="finder-picked" id="finder-picked"></span>
+            <button class="finder-clear" id="finder-clear" type="button">Clear all &times;</button>
+          </div>
+        </div>
       </section>
 
-      <section class="box shop-catalog shelf-more" data-shelf="more" aria-labelledby="more-title" hidden>
-        <h2 id="more-title"><span class="ico">&#10022;</span> more projects <span class="shop-count"></span></h2>
-        <div class="shop-grid"></div>
+      <!-- Shown instead of the categories while searching or filtering (A to Z). -->
+      <section class="shop-results" id="shop-results" aria-label="Search results" hidden>
+        <div class="shop-grid" id="results-grid"></div>
+        <p class="shop-empty" id="shop-empty" hidden>Nothing matches that. Try another word, or clear the filters.</p>
       </section>
 
-      <section class="box shop-catalog shelf-lab" data-shelf="lab" aria-labelledby="lab-title" hidden>
-        <h2 id="lab-title"><span class="ico">&#9874;</span> in the lab <span class="shop-count"></span></h2>
-        <div class="lab-list"></div>
+      <section class="box shop-catalog shelf-software" data-shelf="software" aria-labelledby="software-title" hidden>
+        <h2 id="software-title"><span class="ico" aria-hidden="true">&#9874;</span> software <span class="shop-count"></span></h2>
+      </section>
+      <section class="box shop-catalog shelf-freeware" data-shelf="freeware" aria-labelledby="freeware-title" hidden>
+        <h2 id="freeware-title"><span class="ico" aria-hidden="true">&#10003;</span> freeware <span class="shop-count"></span></h2>
+      </section>
+      <section class="box shop-catalog shelf-merch" data-shelf="merch" aria-labelledby="merch-title" hidden>
+        <h2 id="merch-title"><span class="ico" aria-hidden="true">&#10022;</span> merch <span class="shop-count"></span></h2>
+      </section>
+      <section class="box shop-catalog shelf-releases" data-shelf="releases" aria-labelledby="releases-title" hidden>
+        <h2 id="releases-title"><span class="ico" aria-hidden="true">&#9679;</span> releases <span class="shop-count"></span></h2>
+      </section>
+      <section class="box shop-catalog shelf-rares" data-shelf="rares" aria-labelledby="rares-title" hidden>
+        <h2 id="rares-title"><span class="ico" aria-hidden="true">&#9830;</span> rares <span class="shop-count"></span></h2>
       </section>
 
       <p class="shop-fine">Prices are in USD. Taxes and shipping are calculated at checkout. Got a wild idea or a question about an order?
