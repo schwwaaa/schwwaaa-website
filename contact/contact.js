@@ -1,8 +1,7 @@
 /* ==========================================================================
-   SCHWWAAA CONTACT — wires up the contact form. Settings live in
-   ../site-config.js under `contact`:
-     formAction  an https:// form endpoint (Formspree, Web3Forms, Formsubmit...)
-     email       a fallback address; opens the visitor's email app if no formAction
+   SCHWWAAA CONTACT — sends the form to Google Forms, behind an optional
+   Cloudflare Turnstile check. Settings live in ../site-config.js under
+   `contact`; setup steps are in ../CONTACT.md.
    ========================================================================== */
 (() => {
   'use strict';
@@ -17,10 +16,16 @@
   const emailLink = document.getElementById('contact-email-link');
   const defaultNote = note.textContent;
 
-  const action = (() => {
-    try { const u = new URL(String(conf.formAction || '')); return u.protocol === 'https:' ? u.href : ''; }
+  const httpsUrl = raw => {
+    try { const u = new URL(String(raw || '')); return u.protocol === 'https:' ? u.href : ''; }
     catch { return ''; }
-  })();
+  };
+  const gform = conf.googleForm || {};
+  const fields = gform.fields || {};
+  const formUrl = /^[\w-]+$/.test(gform.id || '') && fields.name && fields.email && fields.message
+    ? `https://docs.google.com/forms/d/e/${gform.id}/formResponse` : '';
+  const endpoint = httpsUrl(conf.verifyEndpoint);
+  const siteKey = String(conf.turnstileSiteKey || '').trim();
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(conf.email || '').trim()) ? String(conf.email).trim() : '';
 
   if (email) {
@@ -28,9 +33,9 @@
     emailLink.textContent = email;
     emailLine.hidden = false;
   }
-  if (!action && !email) {
+  if (!formUrl && !endpoint) {
     send.disabled = true;
-    note.textContent = 'The contact form is still being connected. In the meantime, find us on any of the links below.';
+    note.textContent = 'The contact form is unavailable right now. Please find us on any of the links below.';
   }
 
   const say = (msg, bad) => { note.textContent = msg; note.classList.toggle('bad', !!bad); };
@@ -59,37 +64,78 @@
     thanks.focus();
   };
 
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    say('', false);
-    if (!validate()) return;
-    if (form.elements.website.value) { done(); return; }   // honeypot tripped: pretend success
+  const orEmail = () => (email ? ' Or email us at ' + email + '.' : '');
 
-    const data = new FormData(form);
-    data.delete('website');
-    const topic = data.get('topic') || 'Hello';
+  /* ---------------- Cloudflare Turnstile ---------------- */
+  const box = document.getElementById('contact-captcha');
+  let token = '';
+  let widget = null;
+  if (siteKey && box) {
+    box.hidden = false;
+    const broken = () => say('The "are you human" check could not load. Try turning off blockers and refresh.' + orEmail(), true);
+    window.schwTurnstileReady = () => {
+      widget = window.turnstile.render(box, {
+        sitekey: siteKey,
+        theme: 'light',
+        size: box.clientWidth < 300 ? 'compact' : 'flexible',
+        callback: t => { token = t; if (note.classList.contains('bad')) say(defaultNote, false); },
+        'expired-callback': () => { token = ''; },
+        'error-callback': () => { token = ''; broken(); },
+      });
+    };
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=schwTurnstileReady';
+    s.async = true;
+    s.addEventListener('error', broken);
+    document.head.append(s);
+  }
+  // Each token works once, so a failed send needs a fresh one.
+  const resetCheck = () => { token = ''; if (widget !== null) window.turnstile.reset(widget); };
 
-    if (action) {
-      send.disabled = true;
-      say('Sending ...', false);
-      try {
-        data.set('_subject', 'schwwaaa.net contact: ' + topic);
-        const res = await fetch(action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-        if (!res.ok) throw new Error(res.status);
-        done();
-      } catch {
-        send.disabled = false;
-        say('Hmm, that did not go through.' + (email ? ' Please try again, or email us at ' + email + '.' : ' Please try again in a moment.'), true);
-      }
+  /* ---------------- sending ---------------- */
+  const deliver = async values => {
+    if (endpoint) {                       // the Worker verifies the token, then forwards to Google
+      const res = await fetch(endpoint, { method: 'POST', body: new URLSearchParams({ ...values, token }) });
+      if (!res.ok) throw new Error(res.status);
       return;
     }
+    // Direct to Google Forms. Google does not allow other sites to read the reply ("no-cors"),
+    // so only a network failure can be detected here.
+    await fetch(formUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new URLSearchParams({
+        [fields.name]: values.name,
+        [fields.email]: values.email,
+        [fields.message]: `[${values.topic}]\n\n${values.message}`,
+      }),
+    });
+  };
 
-    // No form service connected: hand the message to the visitor's own email app.
-    const body = `${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`;
-    window.location.href = 'mailto:' + email +
-      '?subject=' + encodeURIComponent('schwwaaa.net contact: ' + topic) +
-      '&body=' + encodeURIComponent(body);
-    say('Opening your email app ... if nothing happens, write to ' + email + '.', false);
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (send.disabled) return;
+    say('', false);
+    if (!validate()) return;
+    const f = form.elements;
+    if (f.website.value) { done(); return; }   // honeypot tripped: pretend success
+    if (siteKey && !token) { say('Please complete the "are you human" check first.', true); return; }
+
+    send.disabled = true;
+    say('Sending ...', false);
+    try {
+      await deliver({
+        topic: f.topic.value || 'Hello',
+        name: f.name.value.trim(),
+        email: f.email.value.trim(),
+        message: f.message.value.trim(),
+      });
+      done();
+    } catch {
+      send.disabled = false;
+      resetCheck();
+      say('Hmm, that did not go through. Please try again in a moment.' + orEmail(), true);
+    }
   });
 
   form.addEventListener('input', () => { if (note.classList.contains('bad')) say(defaultNote, false); });

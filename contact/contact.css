@@ -33,6 +33,9 @@
 .field [aria-invalid="true"] { border-color: var(--coral); background: #fff6f6; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
+.contact-captcha { min-height: 65px; max-width: 360px; margin-bottom: 14px; }
+.contact-captcha[hidden] { display: none; }
+
 .contact-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .contact-send { padding: 11px 26px; background: var(--coral); color: var(--ink); border: 3px solid var(--ink); border-radius: 22px 6px 22px 6px; box-shadow: 4px 4px 0 var(--ink); font: bold 14px var(--f-head); letter-spacing: .5px; cursor: pointer; transition: transform .12s; }
 .contact-send:hover:not(:disabled) { background: var(--teal); transform: translate(-1px, -2px); }
@@ -63,7 +66,7 @@
 @media (max-width: 760px) {
   .contact-main { padding: 20px 10px 8px; }
   .contact-intro h1 { font-size: 30px; }
-  .contact-card { padding: 6px 14px 16px; }
+  .contact-card { padding: 6px 12px 16px; }
   .contact-row { grid-template-columns: 1fr; gap: 0; }
   .field input, .field textarea { font-size: 16px; }   /* stops iOS zooming into the field */
   .contact-send { width: 100%; }

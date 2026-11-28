@@ -80,7 +80,6 @@
     <nav class="tabs" aria-label="Main">
       <a href="../">Home</a>
       <a href="../products/">Products</a>
-      <a href="../shop/">Shop</a>
       <a href="https://live.schwwaaa.net" target="_blank" rel="noopener noreferrer">Live</a>
       <a href="../contact/" aria-current="page">Contact</a>
     </nav>
@@ -124,6 +123,9 @@
 
           <!-- Honeypot: invisible to people, tempting to bots. -->
           <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+          <!-- Cloudflare Turnstile appears here once a site key is set in ../site-config.js -->
+          <div class="contact-captcha" id="contact-captcha" hidden></div>
 
           <div class="contact-actions">
             <button class="contact-send" id="contact-send" type="submit">SEND IT &#10138;</button>

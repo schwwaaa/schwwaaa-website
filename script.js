@@ -7,7 +7,7 @@
   const $  = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // The site root (the folder this script lives in), so paths work from /, /shop/, /construction/ ...
+  // The site root (the folder this script lives in), so paths work from /, /products/, /construction/ ...
   const ROOT = new URL('.', document.currentScript.src).href;
 
   /* External links (any other site or subdomain) open in a new tab, safely, with a
@@ -73,7 +73,7 @@
   /* ------------------------------------------------------------------
      1. FAKE FLASH INTRO — only for someone arriving at the home page from
      outside. Visiting ANY page marks this browser tab as "inside", so going
-     Home from /shop/ (or anywhere else on the site) never replays it.
+     Home from /products/ (or anywhere else on the site) never replays it.
      sessionStorage is wiped when the tab closes, so returning tomorrow
      shows it again.
      ------------------------------------------------------------------ */

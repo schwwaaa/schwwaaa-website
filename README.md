@@ -11,14 +11,15 @@ The original 1999 description follows: a responsive late-90s portal: a kids-TV-n
 | Path | What it is |
 |---|---|
 | `index.html` | Home (`/`). Product cards (built from `products.json`), featured-project TV, news, newsletter signup widget, footer. |
-| `products/` | The catalog (`/products/`). Directory and detail entries are built from `products.json`. |
-| `shop/` | The storefront (`/shop/`). Built from `products.json`. See [PRODUCTS.md](PRODUCTS.md). |
-| `contact/` | Contact form (`/contact/`). Connect it in `site-config.js`. |
+| `products/` | Everything we make and sell (`/products/`), built from `products.json`. See [PRODUCTS.md](PRODUCTS.md). |
+| `shop/` | Redirect only: the old `/shop/` address forwards to `/products/`. |
 | `help/` | Help desk: FAQ and about us (`/help/`). |
 | `construction/` | ONE page for every unfinished section: `/construction/?p=Labs`, `?p=Careers`, `?p=Viewfinder`… |
 | `projects.html`, `construction.html` | Tiny redirect stubs so old links keep working. Safe to leave. |
 | `products.json` | **The single source of truth for every product.** See [PRODUCTS.md](PRODUCTS.md). |
-| `catalog.js` | Loads `products.json` and builds the home cards and the Products page. |
+| `catalog.js` | Loads `products.json` and builds the home cards. |
+| `contact/` | Contact page. Saves to a Google Form; see [CONTACT.md](CONTACT.md). |
+| `workers/` | Optional Cloudflare Worker that verifies the contact form check. |
 | `styles.css` | All styling. Every section has a PERIOD NOTE (how 1999 did it) and a NOW note (how this file fakes it). |
 | `site-config.js` | Edit ticker content, LIVE/UP NEXT status, stream links, contact form, and newsletter signup endpoint. |
 | `sitemap.xml`, `robots.txt` | For search engines. Add a line to the sitemap when you add a public page. |
@@ -39,7 +40,7 @@ To see the intro again, close the tab and reopen. It plays once per browser sess
 ## Common edits
 
 **Add a product, change a price, or put one on sale**
-Edit `products.json` only. Home cards, the Products page, the shop and the webring all update from it. Full guide: [PRODUCTS.md](PRODUCTS.md).
+Edit `products.json` only. Home cards, the Products page and the webring all update from it. Full guide: [PRODUCTS.md](PRODUCTS.md).
 
 **Finish an under-construction page**
 Make the real page as a folder with an `index.html` (copy `help/index.html` as a starting shell) so its URL is clean (`/name/`), then change the links that point to `construction/?p=ThatName` and add it to `sitemap.xml`.

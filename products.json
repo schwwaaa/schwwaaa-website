@@ -1,5 +1,5 @@
 {
-  "_readme": "THE ONE PLACE products live. Home cards, the Products page and the Shop are all built from this file. See PRODUCTS.md.",
+  "_readme": "THE ONE PLACE products live. Home cards and the Products page are built from this file. See PRODUCTS.md.",
   "announcement": "",
   "products": [
     {
@@ -33,6 +33,7 @@
     },
     {
       "id": "adslicer",
+      "free": true,
       "name": "AdSlicer",
       "icon": "assets/icons/adslicer.png",
       "url": "https://adslicer.schwwaaa.net/",
@@ -53,6 +54,7 @@
     },
     {
       "id": "drop-zone-ops",
+      "free": true,
       "name": "drop-zone-ops",
       "icon": "assets/icons/dropzoneops.png",
       "url": "https://dropzoneops.schwwaaa.net",
@@ -73,6 +75,7 @@
     },
     {
       "id": "huff",
+      "free": true,
       "name": "huff",
       "icon": "assets/icons/huff.png",
       "url": "https://huff.schwwaaa.net",
@@ -94,6 +97,7 @@
     },
     {
       "id": "raspi-composite-player",
+      "free": true,
       "name": "Raspi Composite Player",
       "icon": "assets/icons/rpi.png",
       "url": "https://schwwaaa.github.io/raspi-composite-player/",
@@ -114,6 +118,7 @@
     },
     {
       "id": "mastacraf",
+      "free": true,
       "name": "mastacraf",
       "icon": "assets/icons/mastacraf.png",
       "url": "https://mastacraf.schwwaaa.net",
@@ -161,6 +166,7 @@
     },
     {
       "id": "webglo",
+      "free": true,
       "name": "Webglo",
       "icon": "assets/icons/webglo.png",
       "url": "https://webglo.online",
@@ -181,6 +187,7 @@
     },
     {
       "id": "turrrbo",
+      "free": true,
       "name": "TURRRBO",
       "icon": "assets/icons/turrrbo.png",
       "url": "https://turrrbo.schwwaaa.net",
@@ -200,6 +207,7 @@
     },
     {
       "id": "junkpile",
+      "free": true,
       "name": "junkpile",
       "icon": "assets/icons/junkpile.png",
       "url": "https://junkpile.schwwaaa.net",
@@ -220,6 +228,7 @@
     },
     {
       "id": "illogica-factory",
+      "free": true,
       "name": "Illogica Factory",
       "icon": "assets/icons/illogicafactory.png",
       "url": "https://illogicafactory.schwwaaa.net",
@@ -239,6 +248,7 @@
     },
     {
       "id": "obs-relay",
+      "free": true,
       "name": "obs-relay",
       "icon": "assets/icons/obsrelay.png",
       "url": "https://obsrelay.schwwaaa.net/",
@@ -356,7 +366,6 @@
       "name": "Schwwaaa Logo Tee",
       "kind": "merch",
       "shop": {
-        "category": "shirts",
         "type": "physical",
         "price": 28,
         "blurb": "Heavy cotton tee with the big blobby logo. Sizes S to XXL, picked at checkout.",
@@ -374,7 +383,6 @@
       "name": "Build It. Break It. Together. Tee",
       "kind": "merch",
       "shop": {
-        "category": "shirts",
         "type": "physical",
         "price": 28,
         "blurb": "Today's directive, worn on your torso.",
@@ -390,7 +398,6 @@
       "name": "Sticker Pack",
       "kind": "merch",
       "shop": {
-        "category": "stickers",
         "type": "physical",
         "price": 6,
         "blurb": "Six die-cut vinyl stickers. Laptop-safe, bumper-adjacent.",
@@ -407,7 +414,6 @@
       "name": "DO NOT PRESS Sticker",
       "kind": "merch",
       "shop": {
-        "category": "stickers",
         "type": "physical",
         "price": 3,
         "blurb": "For the button you know you are going to press.",
@@ -421,7 +427,6 @@
       "name": "Mystery Tape No. 001",
       "kind": "merch",
       "shop": {
-        "category": "tapes",
         "type": "physical",
         "price": 12,
         "blurb": "A genuine old tape from the archive. Contents unverified. Each one is unique.",

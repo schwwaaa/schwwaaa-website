@@ -24,12 +24,19 @@ window.SCHWWAAA_CONFIG = {
     videoUrl: 'https://www.youtube.com/watch?v=e7QLoMve8BE',
   },
   contact: {
-    // Contact page (/contact/). Connect ONE of these; neither is set yet.
-    // formAction: an https form endpoint (Formspree, Web3Forms, Formsubmit ...). Messages are sent
-    //   in the background and the visitor sees a thank-you.
-    // email: fallback address. With no formAction, Send opens the visitor's email app, and the
-    //   address is also shown on the page.
-    formAction: '',
+    // Contact page (/contact/). Full setup steps: CONTACT.md
+    // Messages are saved as responses in this Google Form. The entry numbers match its questions.
+    googleForm: {
+      id: '1FAIpQLSev6QFhC28NCI8HGsEuKnCw_DWmiZBHrvsoRzMkidKssJRJ2g',
+      fields: { name: 'entry.1580295316', email: 'entry.1382779836', message: 'entry.1740828291' },
+    },
+    // Cloudflare Turnstile "are you human" box. Paste the SITE key (public). Empty = no box.
+    // Never put the SECRET key in this file.
+    turnstileSiteKey: '',
+    // URL of the Cloudflare Worker (workers/contact-form.js) that checks the box on the server
+    // and then forwards to the Google Form. Empty = the browser posts to Google directly.
+    verifyEndpoint: '',
+    // Optional address shown on the page, and used if the form is ever unavailable.
     email: '',
   },
   newsletter: {
