@@ -1,0 +1,18 @@
+# Files in this repo that must NOT be published on the website (same syntax as .gitignore).
+.git
+.gitignore
+.assetsignore
+.DS_Store
+**/.DS_Store
+.wrangler
+.dev.vars*
+.env*
+.claude
+node_modules
+wrangler.jsonc
+workers
+archive
+CNAME
+*.md
+**/*.md
+FILE-MANIFEST-*.json

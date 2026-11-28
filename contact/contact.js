@@ -16,16 +16,20 @@
   const emailLink = document.getElementById('contact-email-link');
   const defaultNote = note.textContent;
 
-  const httpsUrl = raw => {
-    try { const u = new URL(String(raw || '')); return u.protocol === 'https:' ? u.href : ''; }
-    catch { return ''; }
-  };
   const gform = conf.googleForm || {};
   const fields = gform.fields || {};
   const formUrl = /^[\w-]+$/.test(gform.id || '') && fields.name && fields.email && fields.message
     ? `https://docs.google.com/forms/d/e/${gform.id}/formResponse` : '';
-  const endpoint = httpsUrl(conf.verifyEndpoint);
   const siteKey = String(conf.turnstileSiteKey || '').trim();
+  // The server check needs a token, so it is only used once the Turnstile box is switched on.
+  // Accepts a path on this site ("/api/contact") or a full https address.
+  const endpoint = (() => {
+    if (!siteKey || !conf.verifyEndpoint) return '';
+    try {
+      const u = new URL(conf.verifyEndpoint, location.origin);
+      return u.protocol === 'https:' || u.origin === location.origin ? u.href : '';
+    } catch { return ''; }
+  })();
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(conf.email || '').trim()) ? String(conf.email).trim() : '';
 
   if (email) {
@@ -94,7 +98,7 @@
 
   /* ---------------- sending ---------------- */
   const deliver = async values => {
-    if (endpoint) {                       // the Worker verifies the token, then forwards to Google
+    if (endpoint) {                       // the server verifies the token, then forwards to Google
       const res = await fetch(endpoint, { method: 'POST', body: new URLSearchParams({ ...values, token }) });
       if (!res.ok) throw new Error(res.status);
       return;

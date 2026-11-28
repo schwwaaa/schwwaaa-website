@@ -19,7 +19,9 @@ The original 1999 description follows: a responsive late-90s portal: a kids-TV-n
 | `products.json` | **The single source of truth for every product.** See [PRODUCTS.md](PRODUCTS.md). |
 | `catalog.js` | Loads `products.json` and builds the home cards. |
 | `contact/` | Contact page. Saves to a Google Form; see [CONTACT.md](CONTACT.md). |
-| `workers/` | Optional Cloudflare Worker that verifies the contact form check. |
+| `workers/` | Server code for `/api/contact`, which verifies the contact form check. |
+| `wrangler.jsonc` | Cloudflare deployment settings. |
+| `.assetsignore` | Repo files that are not published on Cloudflare. Add new private files here. |
 | `styles.css` | All styling. Every section has a PERIOD NOTE (how 1999 did it) and a NOW note (how this file fakes it). |
 | `site-config.js` | Edit ticker content, LIVE/UP NEXT status, stream links, contact form, and newsletter signup endpoint. |
 | `sitemap.xml`, `robots.txt` | For search engines. Add a line to the sitemap when you add a public page. |

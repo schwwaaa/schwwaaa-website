@@ -1,25 +1,26 @@
 /* ==========================================================================
-   Cloudflare Worker for the schwwaaa contact form.
-   GitHub Pages cannot run server code, so this does the part that must be
-   private: it asks Cloudflare whether the Turnstile token is genuine, and only
-   then saves the message to the Google Form. Setup steps: ../CONTACT.md
+   The only server code on schwwaaa.net. Cloudflare serves the site's files
+   directly and runs this for /api/*. It asks Cloudflare whether the Turnstile
+   token from the contact form is genuine, and only then saves the message to
+   the Google Form. Setup steps: ../CONTACT.md
 
-   Required secret (Worker > Settings > Variables and Secrets):
+   Required secret (project > Settings > Variables and Secrets):
      TURNSTILE_SECRET   the Turnstile widget's secret key
    No secrets belong in this file.
    ========================================================================== */
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSev6QFhC28NCI8HGsEuKnCw_DWmiZBHrvsoRzMkidKssJRJ2g/formResponse';
 const FIELDS = { name: 'entry.1580295316', email: 'entry.1382779836', message: 'entry.1740828291' };
-const ORIGINS = ['https://schwwaaa.net', 'https://www.schwwaaa.net'];
 
 export default {
   async fetch(request, env) {
-    const origin = request.headers.get('Origin') || '';
-    const headers = { 'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0], Vary: 'Origin' };
-    const reply = (status, text) => new Response(text, { status, headers });
+    const url = new URL(request.url);
+    if (url.pathname !== '/api/contact') return env.ASSETS.fetch(request);
 
+    const reply = (status, text) => new Response(text, { status, headers: { 'Cache-Control': 'no-store' } });
     if (request.method !== 'POST') return reply(405, 'POST only');
-    if (!ORIGINS.includes(origin)) return reply(403, 'Unknown origin');
+    // Only this site's own pages may use it (works on schwwaaa.net and on test addresses alike).
+    if (request.headers.get('Origin') !== url.origin) return reply(403, 'Unknown origin');
+    if (!env.TURNSTILE_SECRET) return reply(500, 'TURNSTILE_SECRET is not set');
 
     let data;
     try { data = await request.formData(); } catch { return reply(400, 'Bad request'); }
