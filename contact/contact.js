@@ -105,14 +105,16 @@
     }
     // Direct to Google Forms. Google does not allow other sites to read the reply ("no-cors"),
     // so only a network failure can be detected here.
+    const answers = {
+      [fields.name]: values.name,
+      [fields.email]: values.email,
+      [fields.message]: fields.topic ? values.message : `[${values.topic}]\n\n${values.message}`,
+    };
+    if (fields.topic) answers[fields.topic] = values.topic;
     await fetch(formUrl, {
       method: 'POST',
       mode: 'no-cors',
-      body: new URLSearchParams({
-        [fields.name]: values.name,
-        [fields.email]: values.email,
-        [fields.message]: `[${values.topic}]\n\n${values.message}`,
-      }),
+      body: new URLSearchParams(answers),
     });
   };
 

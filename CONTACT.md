@@ -1,7 +1,8 @@
 # Contact form
 
 `/contact/` saves each message as a response in the **schwwaaa open contact** Google Form. The topic the visitor picks
-is added to the top of the message, for example `[A project idea]`.
+goes in the `topic` question if its entry number is set (in both `site-config.js` and `workers/contact-form.js`).
+Otherwise it is added to the top of the message, for example `[A project idea]`.
 
 Settings are in [`site-config.js`](site-config.js) under `contact`.
 

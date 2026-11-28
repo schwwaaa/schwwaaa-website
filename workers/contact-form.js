@@ -9,7 +9,8 @@
    No secrets belong in this file.
    ========================================================================== */
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSev6QFhC28NCI8HGsEuKnCw_DWmiZBHrvsoRzMkidKssJRJ2g/formResponse';
-const FIELDS = { name: 'entry.1580295316', email: 'entry.1382779836', message: 'entry.1740828291' };
+// topic: entry number of the "What's this about?" question. Empty = write it atop the message.
+const FIELDS = { name: 'entry.1580295316', email: 'entry.1382779836', message: 'entry.1740828291', topic: '' };
 
 export default {
   async fetch(request, env) {
@@ -43,14 +44,13 @@ export default {
     const result = await check.json();
     if (!result.success) return reply(403, 'Human check failed');
 
-    const saved = await fetch(FORM_URL, {
-      method: 'POST',
-      body: new URLSearchParams({
-        [FIELDS.name]: name,
-        [FIELDS.email]: email,
-        [FIELDS.message]: `[${topic}]\n\n${message}`,
-      }),
-    });
+    const answers = {
+      [FIELDS.name]: name,
+      [FIELDS.email]: email,
+      [FIELDS.message]: FIELDS.topic ? message : `[${topic}]\n\n${message}`,
+    };
+    if (FIELDS.topic) answers[FIELDS.topic] = topic;
+    const saved = await fetch(FORM_URL, { method: 'POST', body: new URLSearchParams(answers) });
     return saved.ok ? reply(200, 'Sent') : reply(502, 'Could not save the message');
   },
 };
